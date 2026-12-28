@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Exact Stitch Tokens */
+  --color-accent: #C2410C;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-primary: #012D1D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1B4332;
+  --color-on-primary-container: #CFFBE2;
+
+  --color-secondary: #AC3400;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFDBD0;
+  --color-on-secondary-container: #5D1800;
+
+  --color-tertiary: #401B1B;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFDAD8;
+  --color-on-tertiary-container: #4C2524;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  --color-background: #FBF9F6;
+  --color-on-background: #1B1C1A;
+  --color-surface: #FBF9F6;
+  --color-surface-dim: #DBDAD7;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F5F3F0;
+  --color-surface-container: #EFEEEB;
+  --color-surface-container-high: #EAE8E5;
+  --color-surface-container-highest: #E4E2DF;
+  --color-on-surface: #1B1C1A;
+  --color-surface-variant: #DDE4DE;
+  --color-on-surface-variant: #414844;
+
+  --color-outline: #717973;
+  --color-outline-variant: #C1C8C2;
+  --color-inverse-surface: #30312F;
+  --color-inverse-on-surface: #F2F0ED;
+  --color-inverse-primary: #A5D0B9;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transition Timing */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Type scale utilities matching Stitch design tokens (supports responsive prefixes like lg:) */
+@utility text-display-lg {
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -0.75px;
+  font-weight: 800;
+}
+
+@utility text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+
+@utility text-display-md {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+@utility text-headline-lg {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+@utility text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.15px;
+  font-weight: 700;
+}
+
+@utility text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+@utility text-body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+@utility text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+@utility text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+@utility text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+@utility text-mono-md {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-container-low);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Govt. Sr. Sec. School, Kalri",
+  "description": "Official website and student-parent portal for Government Senior Secondary School, Kalri (RBSE Affiliated, Classes VI–XII).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
